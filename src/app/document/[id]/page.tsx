@@ -1,18 +1,19 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { doc, onSnapshot, updateDoc } from 'firebase/firestore';
 import { db } from '../../../lib/firebase';
 import { SpreadsheetGrid } from '../../../components/SpreadsheetGrid';
 import { Toolbar } from '../../../components/Toolbar';
 import { AuthOverlay } from '../../../components/AuthOverlay';
-import useSpreadsheet from '../../../hooks/useSpreadsheet';
+import { useSpreadsheet } from '../../../hooks/useSpreadsheet';
 import type { SpreadsheetDocument } from '../../../types/spreadsheet';
 
 const DocumentPage = () => {
   const params = useParams<{ id: string }>();
   const documentId = params?.id;
+  const router = useRouter();
 
   const [docMeta, setDocMeta] = useState<SpreadsheetDocument | null>(null);
   const { 
@@ -32,6 +33,15 @@ const DocumentPage = () => {
     setShowGridLines,
     exportToCSV
   } = useSpreadsheet(documentId);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const perfEntries = window.performance.getEntriesByType('navigation');
+      if (perfEntries.length > 0 && (perfEntries[0] as PerformanceNavigationTiming).type === 'reload') {
+        router.push('/dashboard');
+      }
+    }
+  }, [router]);
 
   useEffect(() => {
     if (!documentId) return;

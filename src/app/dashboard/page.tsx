@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import {
   addDoc,
   collection,
+  deleteDoc,
+  doc,
   onSnapshot,
   orderBy,
   query,
@@ -22,6 +24,7 @@ import {
   Search,
   MoreVertical,
   LogOut,
+  Trash2,
 } from 'lucide-react';
 import { AuthOverlay, useAuth } from '../../components/AuthOverlay';
 import {
@@ -98,6 +101,16 @@ const DashboardPage = () => {
   };
 
   // ── Document actions ──────────────────────────────────────────────────────
+  const handleDeleteDocument = async (id: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (window.confirm('Are you sure you want to delete this sheet?')) {
+      try {
+        await deleteDoc(doc(db, 'documents', id));
+      } catch (err) {
+        console.error('[Firestore] delete error:', err);
+      }
+    }
+  };
 
   const doCreateDocument = async () => {
     const name  = getStoredDisplayName() ?? 'Anonymous';
@@ -144,8 +157,11 @@ const DashboardPage = () => {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex h-16 items-center justify-between">
               {/* Logo */}
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 shadow-lg shadow-emerald-500/20">
+              <div 
+                onClick={() => router.push('/dashboard')}
+                className="flex items-center gap-3 cursor-pointer group"
+              >
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 shadow-lg shadow-emerald-500/20 group-hover:bg-emerald-500 transition-colors">
                   <LayoutGrid className="h-6 w-6 text-white" />
                 </div>
                 <span className="text-xl font-bold tracking-tight text-zinc-900 dark:text-white">
@@ -271,8 +287,12 @@ const DashboardPage = () => {
                       <div className="h-12 w-12 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 flex items-center justify-center">
                         <FileText className="h-6 w-6 text-emerald-600" />
                       </div>
-                      <button className="p-2 rounded-lg hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-400 transition-colors">
-                        <MoreVertical className="h-4 w-4" />
+                      <button 
+                        onClick={(e) => handleDeleteDocument(docItem.id, e)}
+                        className="p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/10 text-zinc-400 hover:text-red-500 transition-colors z-10"
+                        title="Delete spreadsheet"
+                      >
+                        <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
 

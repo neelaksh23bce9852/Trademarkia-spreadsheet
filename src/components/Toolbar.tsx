@@ -128,15 +128,20 @@ export const Toolbar: React.FC<ToolbarProps> = ({
       <div className="flex h-14 items-center justify-between px-4">
         <div className="flex items-center gap-4 flex-1">
           <button 
-            onClick={() => router.push('/dashboard')}
+            onClick={() => router.back()}
             className="p-2 mr-1 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-500 transition-colors"
+            title="Go back"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
           
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-600 shadow-md shadow-emerald-500/10">
+          <button 
+            onClick={() => router.push('/dashboard')}
+            className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-600 shadow-md shadow-emerald-500/10 hover:bg-emerald-500 transition-colors cursor-pointer"
+            title="Go to Dashboard"
+          >
             <Grid3X3 className="h-5 w-5 text-white" />
-          </div>
+          </button>
 
           <div className="flex flex-col min-w-0 max-w-sm">
             {onChangeTitle ? (
