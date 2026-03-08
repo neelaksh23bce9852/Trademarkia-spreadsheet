@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🚀 Collaborative Spreadsheet App
 
 A lightweight **real-time collaborative spreadsheet** built with **Next.js, TypeScript, Tailwind CSS, and Firebase**.
@@ -195,3 +196,6 @@ A short demo showing:
 # 📄 License
 
 This project was developed as part of a **Frontend Engineering Assignment**.
+=======
+# Trademarkia-spreadsheet
+>>>>>>> afa0f866c8645c56d481c1acfc4615e994b9839d
